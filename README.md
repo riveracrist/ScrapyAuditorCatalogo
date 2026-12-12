@@ -2,12 +2,36 @@
 
 # Scrapy Catalog Auditor
 
+[![CI](https://github.com/riveracrist/ScrapyAuditorCatalogo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/riveracrist/ScrapyAuditorCatalogo/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](https://www.python.org/)
+[![Scrapy >=2.13,<3](https://img.shields.io/badge/Scrapy-%3E%3D2.13%2C%3C3-60A839)](https://scrapy.org/)
+
 Herramienta de línea de comandos para adquirir el catálogo de demostración de [Books to Scrape](https://books.toscrape.com/), guardar sus páginas y analizarlas de forma reproducible. El proyecto separa la navegación web, la extracción sin conexión y la auditoría de calidad para que los datos y cada decisión puedan rastrearse hasta el documento HTML de origen.
+
+## Web scraping y arquitectura
+
+El web scraping automatiza la recopilación de información disponible en sitios web. En el ámbito empresarial puede apoyar estudios de mercado, el seguimiento de precios y disponibilidad, la consolidación de catálogos y el análisis de tendencias. Automatizar la captura reduce trabajo manual y permite disponer de datos más frecuentes para los procesos de análisis y toma de decisiones.
+
+Este proyecto separa la adquisición —el trabajo del spider— del parsing. El spider navega el sitio y conserva el HTML de las páginas como evidencia; el parser trabaja después, sin conexión, sobre esos archivos. Si cambian los selectores o las reglas de extracción, se pueden volver a procesar los mismos documentos sin ejecutar otra vez el spider. Así se ahorra tráfico y tiempo, se evita depender de que el sitio siga igual y se pueden comparar los resultados de forma reproducible y trazable.
+
+Para la adquisición, el proyecto utiliza [Scrapy](https://scrapy.org/), un framework de Python diseñado para rastrear sitios y extraer datos de forma eficiente. Su motor coordina solicitudes y respuestas; el planificador, las descargas concurrentes configurables, los selectores CSS y XPath, y los middlewares extensibles permiten construir crawlers controlados que se adapten a distintos flujos de navegación. Este proyecto aplica esas capacidades al catálogo de práctica de Books to Scrape y guarda las páginas para que el parsing y la auditoría puedan repetirse independientemente de la red.
+
+```mermaid
+flowchart LR
+    Spider["Spider (Scrapy)"] --> Saved["HTML y manifiesto"]
+    Saved --> Parser["Parser sin red"]
+    Parser --> Raw["Registros JSONL"]
+    Raw --> Audit["Auditoría"]
+    Audit --> Reports["Reportes HTML y Markdown"]
+    Audit --> SQLite["SQLite opcional"]
+```
 
 > Books to Scrape es un sitio de práctica. Sus precios y valoraciones son datos de demostración, no información comercial real.
 
 ## Tabla de contenido
 
+- [Web scraping y arquitectura](#web-scraping-y-arquitectura)
+- [Inicio rápido](#inicio-rápido)
 - [Características](#características)
 - [Tecnologías](#tecnologías)
 - [Requisitos previos](#requisitos-previos)
@@ -20,6 +44,22 @@ Herramienta de línea de comandos para adquirir el catálogo de demostración de
 - [Pruebas y calidad](#pruebas-y-calidad)
 - [Contribuciones](#contribuciones)
 - [Contexto académico](#contexto-académico)
+
+## Inicio rápido
+
+Después de instalar [uv](https://docs.astral.sh/uv/getting-started/installation/), configura el entorno y ejecuta la demostración sintética:
+
+```sh
+uv python install 3.12
+uv sync --locked --dev
+uv run --locked python scripts/offline_demo.py --data-dir data/demo --reports-dir reports/demo
+```
+
+La demostración procesa fixtures locales y bloquea las conexiones de red. Genera reportes de ejemplo bajo `reports/demo/`.
+
+![Vista previa del reporte sintético en español](examples/report-preview.es.png)
+
+[Abrir el reporte HTML en español](examples/report-preview.es.html) · [Ver la evidencia de la muestra](examples/README.md)
 
 ## Características
 

@@ -2,12 +2,36 @@
 
 # Scrapy Catalog Auditor
 
+[![CI](https://github.com/riveracrist/ScrapyAuditorCatalogo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/riveracrist/ScrapyAuditorCatalogo/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](https://www.python.org/)
+[![Scrapy >=2.13,<3](https://img.shields.io/badge/Scrapy-%3E%3D2.13%2C%3C3-60A839)](https://scrapy.org/)
+
 A command-line tool for acquiring the [Books to Scrape](https://books.toscrape.com/) demo catalog, saving its pages, and analyzing them reproducibly. The project separates web navigation, offline extraction, and quality auditing so that the data and every decision can be traced back to the source HTML document.
+
+## Web Scraping and Architecture
+
+Web scraping automates the collection of information available on websites. In business, it can support market research, price and availability monitoring, catalog aggregation, and trend analysis. Automating collection reduces manual work and can provide more frequent data for analysis and decision-making.
+
+This project separates acquisition—the spider's job—from parsing. The spider navigates the site and preserves page HTML as acquisition evidence; the parser later works offline on those saved files. If selectors or extraction rules change, the same documents can be processed again without running the spider another time. This saves network traffic and time, avoids depending on the site remaining unchanged, and makes results reproducible and traceable.
+
+For acquisition, the project uses [Scrapy](https://scrapy.org/), a Python framework designed for efficient website crawling and data extraction. Its engine coordinates requests and responses; its scheduler, configurable concurrent downloads, CSS and XPath selectors, and extensible middleware support controlled crawlers that can adapt to different navigation flows. This project applies those capabilities to the Books to Scrape practice catalog and saves pages so parsing and auditing can be repeated independently of the network.
+
+```mermaid
+flowchart LR
+    Spider["Spider (Scrapy)"] --> Saved["Saved HTML and manifest"]
+    Saved --> Parser["Offline parser"]
+    Parser --> Raw["JSONL records"]
+    Raw --> Audit["Audit"]
+    Audit --> Reports["HTML and Markdown reports"]
+    Audit --> SQLite["Optional SQLite"]
+```
 
 > Books to Scrape is a practice site. Its prices and ratings are demo data, not real commercial information.
 
 ## Table of Contents
 
+- [Web Scraping and Architecture](#web-scraping-and-architecture)
+- [Quick Start](#quick-start)
 - [Features](#features)
 - [Technologies](#technologies)
 - [Prerequisites](#prerequisites)
@@ -20,6 +44,22 @@ A command-line tool for acquiring the [Books to Scrape](https://books.toscrape.c
 - [Testing and Quality](#testing-and-quality)
 - [Contributing](#contributing)
 - [Academic Context](#academic-context)
+
+## Quick Start
+
+After installing [uv](https://docs.astral.sh/uv/getting-started/installation/), set up the environment and run the synthetic demo:
+
+```sh
+uv python install 3.12
+uv sync --locked --dev
+uv run --locked python scripts/offline_demo.py --data-dir data/demo --reports-dir reports/demo
+```
+
+The demo processes local fixtures and blocks network connections. It generates sample reports under `reports/demo/`.
+
+![Preview of the synthetic English report](examples/report-preview.png)
+
+[Open the English HTML report](examples/report-preview.html) · [View the sample evidence](examples/README.md)
 
 ## Features
 

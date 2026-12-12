@@ -28,5 +28,15 @@
       "path": "examples/report-preview.es.html",
       "sha256": "6a420fb70323725e5b089105b5d6bd21745e20c54fa5893793de0c4981379843"
     }
+  },
+  "screenshots": {
+    "english": {
+      "path": "examples/report-preview.png",
+      "sha256": "b601980bad6692c35d840f21a08e760c03cb4649be8be048d73ec94f8f04750e"
+    },
+    "spanish": {
+      "path": "examples/report-preview.es.png",
+      "sha256": "e3a079cc41c8f422f34465f0cbd456840f14d35785a1c7cfcf6813e55ad25617"
+    }
   }
 }

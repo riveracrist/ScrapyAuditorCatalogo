@@ -223,8 +223,8 @@ def test_bilingual_report_book_prices_and_category_navigation(make_parse, tmp_pa
         "mean": Decimal("2.00"),
     }
     report = generate_report(data, tmp_path / "reports", result["audit_id"])
-    english = __import__("pathlib").Path(report["path"]).read_text()
-    spanish = __import__("pathlib").Path(report["path_es"]).read_text()
+    english = __import__("pathlib").Path(report["path"]).read_text(encoding="utf-8")
+    spanish = __import__("pathlib").Path(report["path_es"]).read_text(encoding="utf-8")
     assert '<html lang="en">' in english
     assert '<html lang="es">' in spanish
     assert 'href="report.es.html"' in english

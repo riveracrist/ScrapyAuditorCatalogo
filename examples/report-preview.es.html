@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Calidad del catálogo, con evidencia. · audit_20261211T192715133457Z_bcbb99622f21</title>
+<style>
+:root{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#18313e;background:#f2f5f7}
+*{box-sizing:border-box} body{margin:0;line-height:1.55} main{max-width:1120px;margin:auto;padding:30px 24px 65px}
+header{background:linear-gradient(135deg,#102b3a,#284b5a);color:#f5fafb;padding:44px max(24px,calc((100vw - 1072px)/2)) 48px}
+header a{float:right;color:#d6f1eb;border:1px solid #71959c;border-radius:99px;padding:7px 16px;text-decoration:none;font-size:.86rem}
+h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.035em;margin:14px 0} h2{font-size:1.4rem;letter-spacing:-.02em;margin:0 0 10px}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;color:#9bd4cb;font-size:.75rem;font-weight:700}
+section{background:white;border:1px solid #dce5e9;border-radius:16px;padding:26px;margin:0 0 24px;box-shadow:0 7px 22px #102b3a0a}
+.intro,.note{color:#4e6570;max-width:850px} .notice{border-left:4px solid #b88948;padding:13px 17px;background:#fbf7ee;border-radius:7px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.card{background:#f7fafb;border:1px solid #dce6e9;border-radius:12px;padding:18px;color:#516874;font-size:.84rem;font-weight:650}
+.card strong{display:block;color:#18313e;font-size:1.95rem;letter-spacing:-.035em;margin-top:3px}
+.table-wrap{overflow-x:auto;border:1px solid #dce5e9;border-radius:12px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem} caption{text-align:left;background:#f7f9fa;color:#465e69;font-weight:700;padding:13px 16px}
+th,td{text-align:left;padding:10px 15px;border-top:1px solid #e5ebee;vertical-align:top;overflow-wrap:anywhere}
+th{background:#f1f5f6;color:#4b626d;text-transform:uppercase;letter-spacing:.035em;font-size:.75rem;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafcfc} tbody tr:hover{background:#eef6f4} td{font-variant-numeric:tabular-nums}
+td a{color:#126778;text-underline-offset:3px} details{margin-top:12px} summary{cursor:pointer;display:list-item;border:1px solid #b8d3cf;border-radius:10px;padding:12px 18px;color:#145c60;background:#f2faf7;font-weight:700}
+summary:hover{background:#e8f5f1} .badge{font-size:.75rem;background:#dcefe8;border-radius:99px;padding:3px 8px}
+.table-controls{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:16px 0 10px}
+.table-controls label{display:grid;gap:5px;color:#526773;font-size:.78rem;font-weight:700}
+.table-controls input,.table-controls select{font:inherit;border:1px solid #cbd8dd;border-radius:9px;background:#fff;padding:9px 12px;color:#18313e;min-width:190px;outline:none}
+.table-controls input:focus,.table-controls select:focus{border-color:#27877d;box-shadow:0 0 0 3px #27877d20}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:8px 0 0;color:#526773;font-size:.84rem}
+.pager button{border:1px solid #cbd8dd;border-radius:8px;padding:7px 12px;background:#fff;color:#245360;cursor:pointer;font:inherit}
+.pager button:hover:not(:disabled){background:#edf6f4;border-color:#8ebbb3}.pager button:disabled{opacity:.45;cursor:default}
+.pager button.current{background:#176b70;color:#fff;border-color:#176b70;box-shadow:0 2px 7px #176b7033}
+.pager .page-numbers{display:flex;gap:5px} .pager .page-status{margin-right:auto;color:#60747e}
+tbody tr:nth-child(6n+1) td:first-child{border-left:3px solid #3b8f82} tbody tr:nth-child(6n+2) td:first-child{border-left:3px solid #6f9fb0}
+tbody tr:nth-child(6n+3) td:first-child{border-left:3px solid #c49a55} tbody tr:nth-child(6n+4) td:first-child{border-left:3px solid #8c83ac}
+tbody tr:nth-child(6n+5) td:first-child{border-left:3px solid #5d9a75} tbody tr:nth-child(6n) td:first-child{border-left:3px solid #cb7e69}
+.table-block{margin:16px 0 22px}
+svg{width:100%;max-width:670px;height:auto} svg text{fill:#314b57;font-size:16px}
+.valid{fill:#2d7b69} .warning{fill:#be8d42} .invalid{fill:#b95d61} .duplicate{fill:#70879c}
+code{overflow-wrap:anywhere} footer{color:#536975;font-size:.87rem;margin:25px 0 6px}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)} header a{float:none;display:inline-block} main{padding:20px 14px} section{padding:19px}}
+</style></head><body>
+<header><a href="report-preview.html" hreflang="en">English</a>
+<p class="eyebrow">Scrapy Catalog Auditor · Datos sintéticos sin conexión</p><h1>Calidad del catálogo, con evidencia.</h1></header>
+<main><section><h2>Resumen</h2>
+<p class="intro">Este informe examina las páginas de productos guardadas de Books to Scrape. El parsing extrae los datos de los libros; la auditoría los valida, clasifica cada registro y calcula los indicadores siguientes. Los precios y las valoraciones de este sitio de demostración no tienen valor comercial real.</p>
+<div class="cards"><div class="card">Auditados<strong>4</strong></div>
+<div class="card">Aceptados<strong>2</strong></div>
+<div class="card">Rechazados<strong>2</strong></div>
+<div class="card">Aceptación<strong>50.0%</strong></div></div>
+<p class="notice">La cobertura se limita a las páginas guardadas. Una adquisición incompleta no describe todo el catálogo.</p></section>
+<section><h2>Clasificación de calidad</h2>
+<p class="note">Cada registro pertenece a una sola clase. Los registros con advertencias pueden aceptarse; los inválidos y duplicados se rechazan.</p>
+<svg viewBox="0 0 650 235" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Clasificación de calidad</title>
+<desc id="chart-desc">Las cantidades aparecen en la tabla siguiente.</desc>
+<text x="0" y="48">Válido</text><rect class="valid" x="115" y="30" width="115.00" height="26" rx="3"/><text x="590" y="48">1</text><text x="0" y="96">Advertencia</text><rect class="warning" x="115" y="78" width="115.00" height="26" rx="3"/><text x="590" y="96">1</text><text x="0" y="144">Inválido</text><rect class="invalid" x="115" y="126" width="115.00" height="26" rx="3"/><text x="590" y="144">1</text><text x="0" y="192">Duplicado</text><rect class="duplicate" x="115" y="174" width="115.00" height="26" rx="3"/><text x="590" y="192">1</text></svg>
+<div class="table-block"><div class="table-wrap"><table id=""><caption>Totales por clasificación</caption><thead><tr><th scope="col">Clasificación</th><th scope="col">Cantidad</th></tr></thead><tbody><tr><td>Válido</td><td>1</td></tr><tr><td>Advertencia</td><td>1</td></tr><tr><td>Inválido</td><td>1</td></tr><tr><td>Duplicado</td><td>1</td></tr></tbody></table></div></div>
+<div class="table-block"><div class="table-wrap"><table id=""><caption>Todos los problemas, incluidos los registros rechazados y duplicados</caption><thead><tr><th scope="col">Código</th><th scope="col">Cantidad</th></tr></thead><tbody><tr><td>DUPLICATE</td><td>1</td></tr><tr><td>PRICE_INVALID</td><td>1</td></tr><tr><td>PRICE_TAX_CONFLICT</td><td>1</td></tr><tr><td>RATING_INVALID</td><td>1</td></tr><tr><td>REQUIRED_FIELD</td><td>1</td></tr></tbody></table></div></div></section><section><h2>Completitud</h2>
+<p class="note">La presencia se mide antes de validar los datos. Los valores ausentes permanecen nulos.</p>
+<div class="table-block"><div class="table-wrap"><table id=""><caption>Completitud de todos los registros auditados</caption><thead><tr><th scope="col">Campo</th><th scope="col">Presentes</th><th scope="col">Total</th><th scope="col">%</th></tr></thead><tbody><tr><td>fecha de adquisición</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>disponibilidad</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>categoría</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>moneda</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>descripción</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>URL de imagen</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>nombre</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>precio</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>valoración</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>reseñas</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>existencias</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>upc</td><td>3</td><td>4</td><td>75.0</td></tr><tr><td>url</td><td>4</td><td>4</td><td>100.0</td></tr></tbody></table></div></div></section><section><h2>Precios de libros aceptados</h2>
+<p class="note">Solo se incluyen libros aceptados con precios válidos. Las monedas se presentan por separado.</p>
+<div class="table-block"><div class="table-wrap"><table id=""><caption>Precios de libros aceptados</caption><thead><tr><th scope="col">Moneda</th><th scope="col">Cantidad</th><th scope="col">Mínimo</th><th scope="col">Promedio</th><th scope="col">Máximo</th><th scope="col">Suma</th></tr></thead><tbody><tr><td>GBP</td><td>2</td><td>51.77</td><td>51.77</td><td>51.77</td><td>103.54</td></tr></tbody></table></div></div><div class="table-wrap"><table><caption>Libro</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Moneda</th><th scope="col">Libro</th><th scope="col">Categoría</th><th scope="col">Precio</th></tr></thead><tbody><tr><td>Libro más barato</td><td>GBP</td><td><a href="https://books.toscrape.com/catalogue/synthetic-1/index.html" rel="noopener noreferrer">A Synthetic Café Book</a></td><td>Poetry</td><td>51.77</td></tr><tr><td>Libro más caro</td><td>GBP</td><td><a href="https://books.toscrape.com/catalogue/synthetic-1/index.html" rel="noopener noreferrer">A Synthetic Café Book</a></td><td>Poetry</td><td>51.77</td></tr></tbody></table></div></section><section><h2>Precios por categoría</h2>
+<p class="note">Primero aparecen las diez categorías con más libros aceptados. Despliega la lista completa para navegar por todas. Los precios se calculan dentro de cada categoría y moneda.</p>
+<div class="table-block"><div class="table-controls"><label>Search categories<input type="search" data-search="category-prices" placeholder="Buscar…"></label><label>Filas por página<select data-size="category-prices"><option>10</option><option>25</option><option>50</option></select></label></div><div class="table-wrap"><table id="category-prices"><caption>Precios por categoría</caption><thead><tr><th scope="col">Categoría</th><th scope="col">Cantidad</th><th scope="col">Moneda</th><th scope="col">Mínimo</th><th scope="col">Promedio</th><th scope="col">Máximo</th></tr></thead><tbody><tr><td>Poetry</td><td>2</td><td>GBP</td><td>51.77</td><td>51.77</td><td>51.77</td></tr></tbody></table></div><nav class="pager" data-pager="category-prices"></nav></div></section><section><h2>Otros indicadores</h2><div class="table-block"><div class="table-wrap"><table id=""><caption>Indicadores de registros aceptados con valores válidos</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Valor</th><th scope="col">Cantidad válida</th></tr></thead><tbody><tr><td>Valoración promedio</td><td>3.0</td><td>1</td></tr><tr><td>Existencias totales</td><td>44</td><td>2</td></tr><tr><td>En existencia (%)</td><td>100.0</td><td>2</td></tr><tr><td>Reseñas totales</td><td>0</td><td>2</td></tr></tbody></table></div></div></section>
+<section><h2>Registros rechazados</h2><div class="table-block"><div class="table-wrap"><table id=""><caption>Primeros 20 registros rechazados en orden de origen</caption><thead><tr><th scope="col">Línea original</th><th scope="col">Nombre</th><th scope="col">Clasificación</th><th scope="col">Representante</th></tr></thead><tbody><tr><td>3</td><td>A Synthetic Café Book</td><td>Inválido</td><td>3</td></tr><tr><td>4</td><td>A Synthetic Café Book</td><td>Duplicado</td><td>1</td></tr></tbody></table></div></div></section>
+<section><h2>Método y procedencia</h2>
+<p class="note">Generado a partir de archivos de auditoría finalizados y verificados por hash. Regenerarlo no vuelve a ejecutar las reglas de calidad. N/A indica que no hay un valor válido disponible.</p>
+<p>Auditoría: <code>audit_20261211T192715133457Z_bcbb99622f21</code><br>Adquisición: <code>run_20261211T192714820275Z_97f3a9268aa3</code><br>Parsing: <code>parse_20261211T192714848516Z_7cd621183a98</code></p>
+<p>Estado de la auditoría: <strong>completo</strong> · Estado de la adquisición: completo</p>
+<footer>Reglas 1.0.0 · Evaluado 2026-12-11T19:27:15.130267+00:00</footer></section></main>
+<script>
+document.querySelectorAll('[data-search]').forEach(input => {
+  const table = document.getElementById(input.dataset.search);
+  const body = table.tBodies[0];
+  const rows = Array.from(body.rows);
+  const pager = document.querySelector(`[data-pager="${input.dataset.search}"]`);
+  const size = document.querySelector(`[data-size="${input.dataset.search}"]`);
+  const labels = {"previous": "Anterior", "next": "Siguiente", "page": "Página", "of": "de"};
+  let page = 0;
+  function render() {
+    const query = input.value.trim().toLocaleLowerCase();
+    const matched = rows.filter(row => row.textContent.toLocaleLowerCase().includes(query));
+    const perPage = Number(size.value);
+    const pages = Math.max(1, Math.ceil(matched.length / perPage));
+    page = Math.min(page, pages - 1);
+    rows.forEach(row => { row.hidden = true; });
+    matched.slice(page * perPage, (page + 1) * perPage).forEach(row => { row.hidden = false; });
+    pager.replaceChildren();
+    const previous = document.createElement('button');
+    previous.textContent = labels.previous; previous.disabled = page === 0;
+    previous.addEventListener('click', () => { page--; render(); });
+    const pageNumbers = document.createElement('span');
+    pageNumbers.className = 'page-numbers';
+    for (let index = 0; index < pages; index++) {
+      const button = document.createElement('button');
+      button.textContent = String(index + 1);
+      button.classList.toggle('current', index === page);
+      button.setAttribute('aria-current', index === page ? 'page' : 'false');
+      button.addEventListener('click', () => { page = index; render(); });
+      pageNumbers.append(button);
+    }
+    const next = document.createElement('button');
+    next.textContent = labels.next; next.disabled = page >= pages - 1;
+    next.addEventListener('click', () => { page++; render(); });
+    const status = document.createElement('span');
+    status.className = 'page-status';
+    status.textContent = `${labels.page} ${page + 1} ${labels.of} ${pages} · ${matched.length}`;
+    pager.append(status, previous, pageNumbers, next);
+  }
+  input.addEventListener('input', () => { page = 0; render(); });
+  size.addEventListener('change', () => { page = 0; render(); });
+  render();
+});
+</script>
+</body></html>

@@ -1,14 +1,30 @@
+# Local Python environment and interpreter caches
 .venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+
+# Test, lint, coverage and build outputs
 .pytest_cache/
 .ruff_cache/
-*.egg-info/
-build/
-dist/
-data/
-reports/
 .coverage
 htmlcov/
-.codex/
-Documento_nuevo.txt
+build/
+dist/
+
+# Project outputs: crawls, parsed records, audits, local databases and reports
+/data/
+/reports/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Session handoff notes are local workspace context, not project inputs
+/CONTINUAR.md

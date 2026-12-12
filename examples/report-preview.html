@@ -1,53 +1,116 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>Catalog audit · audit_20261211T192715133457Z_bcbb99622f21</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Catalog quality, with evidence. · audit_20261211T192715133457Z_bcbb99622f21</title>
 <style>
-:root{color-scheme:light; font-family:system-ui,sans-serif; color:#192f3c; background:#f4f6f3}
-body{max-width:1080px; margin:auto; padding:36px 24px; line-height:1.55}
-h1{font-size:clamp(2rem,5vw,3.5rem); line-height:1.1; margin-bottom:16px} h2{margin-top:2.5rem}
-.eyebrow{text-transform:uppercase; letter-spacing:.12em; color:#336052}
-.notice{border-left:4px solid #a16b12; padding:14px 20px; background:#fff5dc}
-.cards{display:flex; flex-wrap:wrap; gap:16px; margin:28px 0}
-.card{background:white; border:1px solid #d5ddd4; border-radius:8px;
-padding:18px; min-width:160px}
-.card strong{display:block; font-size:2rem}
-table{border-collapse:collapse; width:100%; margin:24px 0; background:white}
-caption{text-align:left; font-weight:650; padding:12px 0}
-th,td{text-align:left; padding:10px; border-bottom:1px solid #d5ddd4; overflow-wrap:anywhere}
-th{background:#e4ece7} svg{width:100%; max-width:670px; height:auto}
-svg text{fill:#192f3c; font-size:16px}
-.valid{fill:#28745e} .warning{fill:#ac790d} .invalid{fill:#b34b42} .duplicate{fill:#596a98}
-code{overflow-wrap:anywhere} footer{margin-top:40px; font-size:.9rem; color:#465b64}
-@media(max-width:600px){body{padding:20px 12px} th,td{padding:6px; font-size:.85rem}}
+:root{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#18313e;background:#f2f5f7}
+*{box-sizing:border-box} body{margin:0;line-height:1.55} main{max-width:1120px;margin:auto;padding:30px 24px 65px}
+header{background:linear-gradient(135deg,#102b3a,#284b5a);color:#f5fafb;padding:44px max(24px,calc((100vw - 1072px)/2)) 48px}
+header a{float:right;color:#d6f1eb;border:1px solid #71959c;border-radius:99px;padding:7px 16px;text-decoration:none;font-size:.86rem}
+h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.035em;margin:14px 0} h2{font-size:1.4rem;letter-spacing:-.02em;margin:0 0 10px}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;color:#9bd4cb;font-size:.75rem;font-weight:700}
+section{background:white;border:1px solid #dce5e9;border-radius:16px;padding:26px;margin:0 0 24px;box-shadow:0 7px 22px #102b3a0a}
+.intro,.note{color:#4e6570;max-width:850px} .notice{border-left:4px solid #b88948;padding:13px 17px;background:#fbf7ee;border-radius:7px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.card{background:#f7fafb;border:1px solid #dce6e9;border-radius:12px;padding:18px;color:#516874;font-size:.84rem;font-weight:650}
+.card strong{display:block;color:#18313e;font-size:1.95rem;letter-spacing:-.035em;margin-top:3px}
+.table-wrap{overflow-x:auto;border:1px solid #dce5e9;border-radius:12px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem} caption{text-align:left;background:#f7f9fa;color:#465e69;font-weight:700;padding:13px 16px}
+th,td{text-align:left;padding:10px 15px;border-top:1px solid #e5ebee;vertical-align:top;overflow-wrap:anywhere}
+th{background:#f1f5f6;color:#4b626d;text-transform:uppercase;letter-spacing:.035em;font-size:.75rem;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafcfc} tbody tr:hover{background:#eef6f4} td{font-variant-numeric:tabular-nums}
+td a{color:#126778;text-underline-offset:3px} details{margin-top:12px} summary{cursor:pointer;display:list-item;border:1px solid #b8d3cf;border-radius:10px;padding:12px 18px;color:#145c60;background:#f2faf7;font-weight:700}
+summary:hover{background:#e8f5f1} .badge{font-size:.75rem;background:#dcefe8;border-radius:99px;padding:3px 8px}
+.table-controls{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:16px 0 10px}
+.table-controls label{display:grid;gap:5px;color:#526773;font-size:.78rem;font-weight:700}
+.table-controls input,.table-controls select{font:inherit;border:1px solid #cbd8dd;border-radius:9px;background:#fff;padding:9px 12px;color:#18313e;min-width:190px;outline:none}
+.table-controls input:focus,.table-controls select:focus{border-color:#27877d;box-shadow:0 0 0 3px #27877d20}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:8px 0 0;color:#526773;font-size:.84rem}
+.pager button{border:1px solid #cbd8dd;border-radius:8px;padding:7px 12px;background:#fff;color:#245360;cursor:pointer;font:inherit}
+.pager button:hover:not(:disabled){background:#edf6f4;border-color:#8ebbb3}.pager button:disabled{opacity:.45;cursor:default}
+.pager button.current{background:#176b70;color:#fff;border-color:#176b70;box-shadow:0 2px 7px #176b7033}
+.pager .page-numbers{display:flex;gap:5px} .pager .page-status{margin-right:auto;color:#60747e}
+tbody tr:nth-child(6n+1) td:first-child{border-left:3px solid #3b8f82} tbody tr:nth-child(6n+2) td:first-child{border-left:3px solid #6f9fb0}
+tbody tr:nth-child(6n+3) td:first-child{border-left:3px solid #c49a55} tbody tr:nth-child(6n+4) td:first-child{border-left:3px solid #8c83ac}
+tbody tr:nth-child(6n+5) td:first-child{border-left:3px solid #5d9a75} tbody tr:nth-child(6n) td:first-child{border-left:3px solid #cb7e69}
+.table-block{margin:16px 0 22px}
+svg{width:100%;max-width:670px;height:auto} svg text{fill:#314b57;font-size:16px}
+.valid{fill:#2d7b69} .warning{fill:#be8d42} .invalid{fill:#b95d61} .duplicate{fill:#70879c}
+code{overflow-wrap:anywhere} footer{color:#536975;font-size:.87rem;margin:25px 0 6px}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)} header a{float:none;display:inline-block} main{padding:20px 14px} section{padding:19px}}
 </style></head><body>
-<p class="eyebrow">Scrapy Catalog Auditor · Synthetic offline fixtures</p><h1>Catalog quality, with evidence.</h1>
-<p>Audit <code>audit_20261211T192715133457Z_bcbb99622f21</code><br>Run <code>run_20261211T192714820275Z_97f3a9268aa3</code><br>
-Parse <code>parse_20261211T192714848516Z_7cd621183a98</code></p>
-<p class="notice">Audit status: <strong>complete</strong>.
-Acquisition status: complete.
-Coverage is limited to the saved input. Zero documents do not establish an empty catalog.
-Books to Scrape contains demonstration data; commercial values have no real-world meaning.</p>
+<header><a href="report-preview.es.html" hreflang="es">Español</a>
+<p class="eyebrow">Scrapy Catalog Auditor · Synthetic offline fixtures</p><h1>Catalog quality, with evidence.</h1></header>
+<main><section><h2>Overview</h2>
+<p class="intro">This report examines saved product pages from Books to Scrape. Parsing extracts book details; the audit validates them, classifies each record and computes the indicators below. Prices and ratings on this demonstration site have no real-world commercial meaning.</p>
 <div class="cards"><div class="card">Audited<strong>4</strong></div>
 <div class="card">Accepted<strong>2</strong></div>
 <div class="card">Rejected<strong>2</strong></div>
-<div class="card">Acceptance
-<strong>50.0%</strong></div></div>
-<h2>Quality classification</h2>
+<div class="card">Acceptance<strong>50.0%</strong></div></div>
+<p class="notice">Coverage is limited to the saved pages. An incomplete acquisition does not describe the entire catalog.</p></section>
+<section><h2>Quality classification</h2>
+<p class="note">Each record belongs to exactly one class. Warnings can still be accepted; invalid and duplicate records are rejected.</p>
 <svg viewBox="0 0 650 235" role="img" aria-labelledby="chart-title chart-desc">
-<title id="chart-title">Exclusive quality classifications</title>
-<desc id="chart-desc">Counts are also provided in the following table.
-Duplicates take precedence over invalid, warning and valid.</desc>
+<title id="chart-title">Quality classification</title>
+<desc id="chart-desc">Counts are provided in the following table.</desc>
 <text x="0" y="48">Valid</text><rect class="valid" x="115" y="30" width="115.00" height="26" rx="3"/><text x="590" y="48">1</text><text x="0" y="96">Warning</text><rect class="warning" x="115" y="78" width="115.00" height="26" rx="3"/><text x="590" y="96">1</text><text x="0" y="144">Invalid</text><rect class="invalid" x="115" y="126" width="115.00" height="26" rx="3"/><text x="590" y="144">1</text><text x="0" y="192">Duplicate</text><rect class="duplicate" x="115" y="174" width="115.00" height="26" rx="3"/><text x="590" y="192">1</text></svg>
-<table><caption>Classification totals</caption><thead><tr><th scope="col">Classification</th><th scope="col">Count</th></tr></thead><tbody><tr><td>valid</td><td>1</td></tr><tr><td>warning</td><td>1</td></tr><tr><td>invalid</td><td>1</td></tr><tr><td>duplicate</td><td>1</td></tr></tbody></table>
-<table><caption>All issues, including rejected and duplicate records</caption><thead><tr><th scope="col">Code</th><th scope="col">Count</th></tr></thead><tbody><tr><td>DUPLICATE</td><td>1</td></tr><tr><td>PRICE_INVALID</td><td>1</td></tr><tr><td>PRICE_TAX_CONFLICT</td><td>1</td></tr><tr><td>RATING_INVALID</td><td>1</td></tr><tr><td>REQUIRED_FIELD</td><td>1</td></tr></tbody></table><h2>Completeness</h2>
-<p>Presence is measured before business validation. Missing values remain null.</p>
-<table><caption>Completeness across all audited records</caption><thead><tr><th scope="col">Field</th><th scope="col">Present</th><th scope="col">Total</th><th scope="col">%</th></tr></thead><tbody><tr><td>acquired_at</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>availability</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>category</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>currency</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>description</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>image_url</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>name</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>price</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>rating</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>reviews</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>stock</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>upc</td><td>3</td><td>4</td><td>75.0</td></tr><tr><td>url</td><td>4</td><td>4</td><td>100.0</td></tr></tbody></table><h2>Accepted catalog</h2><table><caption>Prices of accepted products</caption><thead><tr><th scope="col">Currency</th><th scope="col">Count</th><th scope="col">Min</th><th scope="col">Mean</th><th scope="col">Max</th><th scope="col">Sum</th></tr></thead><tbody><tr><td>GBP</td><td>2</td><td>51.77</td><td>51.77</td><td>51.77</td><td>103.54</td></tr></tbody></table><table><caption>Accepted products by category</caption><thead><tr><th scope="col">Category</th><th scope="col">Count</th></tr></thead><tbody><tr><td>Poetry</td><td>2</td></tr></tbody></table><table><caption>Indicators from accepted records with valid field values</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Value</th><th scope="col">Eligible count</th></tr></thead><tbody><tr><td>Mean rating</td><td>3.0</td><td>1</td></tr><tr><td>Total stock</td><td>44</td><td>2</td></tr><tr><td>In stock (%)</td><td>100.0</td><td>2</td></tr><tr><td>Total reviews</td><td>0</td><td>2</td></tr></tbody></table>
-<h2>Rejected records</h2><table><caption>First 20 rejected records in source order</caption><thead><tr><th scope="col">Raw line</th><th scope="col">Name</th><th scope="col">Classification</th><th scope="col">Representative</th></tr></thead><tbody><tr><td>3</td><td>A Synthetic Café Book</td><td>invalid</td><td>3</td></tr><tr><td>4</td><td>A Synthetic Café Book</td><td>duplicate</td><td>1</td></tr></tbody></table>
-<footer>Rules 1.0.0 ·
-Evaluated 2026-12-11T19:27:15.130267+00:00.
-This report is generated from saved audit results. Regeneration does not execute quality rules.
-No external assets, scripts, fonts or network requests are required.
-N/A means no eligible denominator.</footer>
+<div class="table-block"><div class="table-wrap"><table id=""><caption>Classification totals</caption><thead><tr><th scope="col">Classification</th><th scope="col">Count</th></tr></thead><tbody><tr><td>Valid</td><td>1</td></tr><tr><td>Warning</td><td>1</td></tr><tr><td>Invalid</td><td>1</td></tr><tr><td>Duplicate</td><td>1</td></tr></tbody></table></div></div>
+<div class="table-block"><div class="table-wrap"><table id=""><caption>All issues, including rejected and duplicate records</caption><thead><tr><th scope="col">Code</th><th scope="col">Count</th></tr></thead><tbody><tr><td>DUPLICATE</td><td>1</td></tr><tr><td>PRICE_INVALID</td><td>1</td></tr><tr><td>PRICE_TAX_CONFLICT</td><td>1</td></tr><tr><td>RATING_INVALID</td><td>1</td></tr><tr><td>REQUIRED_FIELD</td><td>1</td></tr></tbody></table></div></div></section><section><h2>Completeness</h2>
+<p class="note">Presence is measured before business validation. Missing values remain null.</p>
+<div class="table-block"><div class="table-wrap"><table id=""><caption>Completeness across all audited records</caption><thead><tr><th scope="col">Field</th><th scope="col">Present</th><th scope="col">Total</th><th scope="col">%</th></tr></thead><tbody><tr><td>acquired_at</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>availability</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>category</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>currency</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>description</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>image_url</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>name</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>price</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>rating</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>reviews</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>stock</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>upc</td><td>3</td><td>4</td><td>75.0</td></tr><tr><td>url</td><td>4</td><td>4</td><td>100.0</td></tr></tbody></table></div></div></section><section><h2>Prices of accepted products</h2>
+<p class="note">Only accepted books with valid prices contribute. Currencies are kept separate.</p>
+<div class="table-block"><div class="table-wrap"><table id=""><caption>Prices of accepted products</caption><thead><tr><th scope="col">Currency</th><th scope="col">Count</th><th scope="col">Min</th><th scope="col">Mean</th><th scope="col">Max</th><th scope="col">Sum</th></tr></thead><tbody><tr><td>GBP</td><td>2</td><td>51.77</td><td>51.77</td><td>51.77</td><td>103.54</td></tr></tbody></table></div></div><div class="table-wrap"><table><caption>Book</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Currency</th><th scope="col">Book</th><th scope="col">Category</th><th scope="col">Price</th></tr></thead><tbody><tr><td>Cheapest book</td><td>GBP</td><td><a href="https://books.toscrape.com/catalogue/synthetic-1/index.html" rel="noopener noreferrer">A Synthetic Café Book</a></td><td>Poetry</td><td>51.77</td></tr><tr><td>Most expensive book</td><td>GBP</td><td><a href="https://books.toscrape.com/catalogue/synthetic-1/index.html" rel="noopener noreferrer">A Synthetic Café Book</a></td><td>Poetry</td><td>51.77</td></tr></tbody></table></div></section><section><h2>Prices by category</h2>
+<p class="note">The ten categories with the most accepted books appear first. Expand the full list to browse every category. Prices are calculated within each category and currency.</p>
+<div class="table-block"><div class="table-controls"><label>Search categories<input type="search" data-search="category-prices" placeholder="Search…"></label><label>Rows per page<select data-size="category-prices"><option>10</option><option>25</option><option>50</option></select></label></div><div class="table-wrap"><table id="category-prices"><caption>Prices by category</caption><thead><tr><th scope="col">Category</th><th scope="col">Count</th><th scope="col">Currency</th><th scope="col">Min</th><th scope="col">Mean</th><th scope="col">Max</th></tr></thead><tbody><tr><td>Poetry</td><td>2</td><td>GBP</td><td>51.77</td><td>51.77</td><td>51.77</td></tr></tbody></table></div><nav class="pager" data-pager="category-prices"></nav></div></section><section><h2>Other indicators</h2><div class="table-block"><div class="table-wrap"><table id=""><caption>Indicators from accepted records with valid field values</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Value</th><th scope="col">Eligible count</th></tr></thead><tbody><tr><td>Mean rating</td><td>3.0</td><td>1</td></tr><tr><td>Total stock</td><td>44</td><td>2</td></tr><tr><td>In stock (%)</td><td>100.0</td><td>2</td></tr><tr><td>Total reviews</td><td>0</td><td>2</td></tr></tbody></table></div></div></section>
+<section><h2>Rejected records</h2><div class="table-block"><div class="table-wrap"><table id=""><caption>First 20 rejected records in source order</caption><thead><tr><th scope="col">Raw line</th><th scope="col">Name</th><th scope="col">Classification</th><th scope="col">Representative</th></tr></thead><tbody><tr><td>3</td><td>A Synthetic Café Book</td><td>Invalid</td><td>3</td></tr><tr><td>4</td><td>A Synthetic Café Book</td><td>Duplicate</td><td>1</td></tr></tbody></table></div></div></section>
+<section><h2>Method and provenance</h2>
+<p class="note">Generated from finalized, hash-verified audit files. Regeneration does not rerun quality rules. N/A means no eligible value is available.</p>
+<p>Audit: <code>audit_20261211T192715133457Z_bcbb99622f21</code><br>Run: <code>run_20261211T192714820275Z_97f3a9268aa3</code><br>Parse: <code>parse_20261211T192714848516Z_7cd621183a98</code></p>
+<p>Audit status: <strong>complete</strong> · Acquisition status: complete</p>
+<footer>Rules 1.0.0 · Evaluated 2026-12-11T19:27:15.130267+00:00</footer></section></main>
+<script>
+document.querySelectorAll('[data-search]').forEach(input => {
+  const table = document.getElementById(input.dataset.search);
+  const body = table.tBodies[0];
+  const rows = Array.from(body.rows);
+  const pager = document.querySelector(`[data-pager="${input.dataset.search}"]`);
+  const size = document.querySelector(`[data-size="${input.dataset.search}"]`);
+  const labels = {"previous": "Previous", "next": "Next", "page": "Page", "of": "of"};
+  let page = 0;
+  function render() {
+    const query = input.value.trim().toLocaleLowerCase();
+    const matched = rows.filter(row => row.textContent.toLocaleLowerCase().includes(query));
+    const perPage = Number(size.value);
+    const pages = Math.max(1, Math.ceil(matched.length / perPage));
+    page = Math.min(page, pages - 1);
+    rows.forEach(row => { row.hidden = true; });
+    matched.slice(page * perPage, (page + 1) * perPage).forEach(row => { row.hidden = false; });
+    pager.replaceChildren();
+    const previous = document.createElement('button');
+    previous.textContent = labels.previous; previous.disabled = page === 0;
+    previous.addEventListener('click', () => { page--; render(); });
+    const pageNumbers = document.createElement('span');
+    pageNumbers.className = 'page-numbers';
+    for (let index = 0; index < pages; index++) {
+      const button = document.createElement('button');
+      button.textContent = String(index + 1);
+      button.classList.toggle('current', index === page);
+      button.setAttribute('aria-current', index === page ? 'page' : 'false');
+      button.addEventListener('click', () => { page = index; render(); });
+      pageNumbers.append(button);
+    }
+    const next = document.createElement('button');
+    next.textContent = labels.next; next.disabled = page >= pages - 1;
+    next.addEventListener('click', () => { page++; render(); });
+    const status = document.createElement('span');
+    status.className = 'page-status';
+    status.textContent = `${labels.page} ${page + 1} ${labels.of} ${pages} · ${matched.length}`;
+    pager.append(status, previous, pageNumbers, next);
+  }
+  input.addEventListener('input', () => { page = 0; render(); });
+  size.addEventListener('change', () => { page = 0; render(); });
+  render();
+});
+</script>
 </body></html>

@@ -26,7 +26,9 @@ data/
   catalog.sqlite3              # optional
 reports/AUDIT_ID/
   report.html
+  report.es.html
   report.md
+  report.es.md
   report.json                 # generation receipt and hashes
 ```
 
@@ -102,3 +104,5 @@ Imports verify artifact hashes before an atomic transaction. The audit metadata 
 ## Reports
 
 Reports are derived only from finalized, hash-verified audits. Their generation receipt records the source audit hash and completion status; a failed regeneration is marked failed even if an older report file remains on disk. Each report file is replaced atomically, and the receipt is finalized last. Regeneration is a new rendering of the same decisions, not a new audit.
+
+The English and Spanish HTML reports link to each other. The category table uses in-page search and pagination, so all categories are available in one table without duplicated rows. Book price extremes and per-category minimum, maximum and mean are calculated from the verified `accepted.jsonl`, separately by currency. The Markdown files are concise summaries; the HTML files contain the full indicators.

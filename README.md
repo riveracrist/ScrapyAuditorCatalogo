@@ -1,102 +1,225 @@
+[Español](README.md) | [English](README.en.md)
+
 # Scrapy Catalog Auditor
 
-Acquire catalog HTML once, parse it offline as often as needed, and produce traceable quality audits. Acquisition saves bytes and navigation evidence; parsing extracts text; auditing applies business rules. Python 3.12 is the reference version, with a CI matrix for 3.12, 3.13 and 3.14 on Linux, Windows and macOS. No database server, Pandas, browser or external account is required.
+Herramienta de línea de comandos para adquirir el catálogo de demostración de [Books to Scrape](https://books.toscrape.com/), guardar sus páginas y analizarlas de forma reproducible. El proyecto separa la navegación web, la extracción sin conexión y la auditoría de calidad para que los datos y cada decisión puedan rastrearse hasta el documento HTML de origen.
 
-**Delivery status:** dependency resolution, the full offline test suite, the guarded HTML demo, and both limited and complete real crawls have passed. The configured cross-platform CI matrix still requires a GitHub repository and workflow run. See [verification.md](docs/verification.md) for observed results.
+> Books to Scrape es un sitio de práctica. Sus precios y valoraciones son datos de demostración, no información comercial real.
 
-## Install
+## Tabla de contenido
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run from this directory:
+- [Características](#características)
+- [Tecnologías](#tecnologías)
+- [Requisitos previos](#requisitos-previos)
+- [Instalación y configuración](#instalación-y-configuración)
+- [Ejecución](#ejecución)
+- [Ejemplos de uso](#ejemplos-de-uso)
+- [Archivos generados](#archivos-generados)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Demostración](#demostración)
+- [Pruebas y calidad](#pruebas-y-calidad)
+- [Contribuciones](#contribuciones)
+- [Licencia](#licencia)
+- [Autoría](#autoría)
+
+## Características
+
+- **Adquisición con Scrapy:** navega desde la portada a categorías, páginas paginadas y productos; restringe las solicitudes a Books to Scrape y registra páginas, manifiesto, diario de navegación y errores.
+- **Recuperación de ejecuciones:** permite inspeccionar pendientes y documentos huérfanos y continuar URLs conocidas en una nueva adquisición vinculada a la anterior.
+- **Parsing sin red:** extrae título, UPC, categoría, descripción, precios e impuestos, disponibilidad, valoración, reseñas y datos de imagen desde HTML guardado. Puede repetirse con otro selector para el nombre, sin volver a rastrear el sitio.
+- **Auditoría reproducible:** normaliza y valida campos, detecta problemas y duplicados, conserva los registros aceptados y rechazados y calcula métricas con valores válidos.
+- **Reportes bilingües:** genera reportes HTML en inglés y español, además de resúmenes Markdown. El HTML incluye búsqueda y paginación de categorías, estadísticas de precio generales y por categoría, y enlaces a los libros extremos.
+- **Persistencia opcional:** importa los resultados de una auditoría a una base SQLite local en una transacción idempotente.
+- **Trazabilidad e integridad:** usa identificadores por etapa, hashes de entrada y salida y metadatos de estado para relacionar cada registro con su adquisición y documento original.
+- **Flujo de demostración desconectado:** ejecuta fixtures sintéticos y bloquea sockets y resolución DNS durante la demostración protegida.
+
+## Tecnologías
+
+| Tecnología | Uso |
+| --- | --- |
+| Python 3.12 o superior | Lenguaje y versión mínima del proyecto |
+| [Scrapy](https://scrapy.org/) (`>=2.13,<3`) | Adquisición y reconstrucción de respuestas HTML |
+| SQLite (biblioteca estándar) | Spool temporal de auditoría y persistencia local opcional |
+| JSON / JSONL / CSV | Artefactos de adquisición, parsing, auditoría y exportación |
+| HTML, CSS y JavaScript integrados | Reportes autocontenidos con búsqueda y paginación |
+| [uv](https://docs.astral.sh/uv/) | Entorno, resolución e instalación reproducible desde `uv.lock` |
+| pytest y Ruff | Pruebas, lint y formato del código |
+| GitHub Actions | CI en Linux, Windows y macOS con Python 3.12, 3.13 y 3.14 |
+
+La versión de Scrapy resuelta en el lockfile es 2.20.0. El proyecto no requiere servidor de base de datos, Pandas, navegador ni cuenta externa.
+
+## Requisitos previos
+
+- Python **3.12 o superior**. `.python-version` selecciona 3.12 como referencia.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) para crear el entorno e instalar dependencias.
+- Acceso a Internet para instalar paquetes y para ejecutar una adquisición nueva. El parsing, auditoría, reportes, persistencia y demostración sintética funcionan con los artefactos locales.
+
+## Instalación y configuración
+
+Desde la raíz del repositorio:
 
 ```sh
 uv python install 3.12
-python3 scripts/ensure_lock.py
 uv sync --locked --dev
 uv run --locked catalog-auditor --help
 ```
 
-On Windows, use `python` in place of `python3`. `ensure_lock.py` checks an existing lockfile or invokes `uv lock` to create a real one. The resolved `uv.lock` is included in the project. CI shares one resolved lock across all nine matrix jobs and publishes it as `resolved-uv-lock`. Once `uv.lock` is committed, CI checks it without updating it.
+`uv.lock` está versionado para fijar las dependencias resueltas. `uv sync --locked --dev` instala el proyecto y sus herramientas de desarrollo sin modificar el lockfile. No hace falta ejecutar `scripts/ensure_lock.py` en una clonación normal: ese script valida el lockfile existente y solo lo crea si falta.
 
-Python modules can also be run with `uv run --locked python -m catalog_auditor`. Installing dependencies needs package-index access; parsing, auditing, persistence, reporting and the synthetic demo do not.
+En Windows, los ejemplos con `python3` se pueden ejecutar con `python`; los comandos `uv run` no requieren ese cambio.
 
-An actual [HTML report preview](examples/report-preview.html) and [its provenance](examples/README.md) are included. The preview was generated from hand-authored synthetic raw inputs. Live extraction results are recorded separately in [verification.md](docs/verification.md).
+## Ejecución
 
-## Offline reproduction
+La CLI separa el flujo en etapas. Los comandos imprimen un objeto JSON con el identificador y estado generados; usa esos identificadores en la etapa siguiente.
+
+### Adquirir páginas
+
+```sh
+uv run --locked catalog-auditor crawl --max-products 10
+uv run --locked catalog-auditor crawl
+```
+
+La primera forma limita la cantidad de URLs únicas de producto programadas. La segunda inicia una adquisición sin límite configurado. Las adquisiciones nuevas necesitan conexión al sitio. La opción `--max-products` requiere un entero positivo.
+
+### Inspeccionar o recuperar una adquisición
+
+```sh
+uv run --locked catalog-auditor inspect --run-id RUN_ID
+uv run --locked catalog-auditor recover --run-id RUN_ID --max-products 10
+```
+
+`inspect` informa pendientes, errores e inconsistencias. `recover` crea una adquisición nueva vinculada al `RUN_ID` y sigue URLs conocidas que quedaron pendientes. No modifica la ejecución original.
+
+También se puede usar `crawl --recover RUN_ID` como alias de recuperación.
+
+### Parsear HTML guardado
+
+```sh
+uv run --locked catalog-auditor parse --run-id RUN_ID
+uv run --locked catalog-auditor parse --run-id RUN_ID --name-selector '.product_main h1'
+```
+
+El parsing es local y no inicia solicitudes. El selector predeterminado para el nombre es `.product_main h1`.
+
+### Auditar y generar reportes
+
+```sh
+uv run --locked catalog-auditor audit --parse-id PARSE_ID
+uv run --locked catalog-auditor report --audit-id AUDIT_ID
+```
+
+El reporte se genera en `reports/AUDIT_ID/`, con archivos `report.html`, `report.es.html`, `report.md` y `report.es.md`. Los HTML son autocontenidos; pueden abrirse directamente en un navegador.
+
+La auditoría puede limitar la antigüedad aceptada e importar los resultados a SQLite:
+
+```sh
+uv run --locked catalog-auditor audit --parse-id PARSE_ID --max-age-days 30 --sqlite
+```
+
+### Persistir resultados en SQLite
+
+```sh
+uv run --locked catalog-auditor persist --audit-id AUDIT_ID --sqlite catalog.sqlite3
+```
+
+SQLite es opcional. La ruta debe permanecer dentro de `--data-dir`. Para que la auditoría importe automáticamente al terminar, usa `audit --sqlite`.
+
+### Directorios de trabajo
+
+Por defecto, los datos se guardan bajo `data/` y los reportes bajo `reports/`. Las opciones `--data-dir` y `--reports-dir` se pueden colocar antes o después del subcomando:
+
+```sh
+uv run --locked catalog-auditor --data-dir workspace/data crawl --max-products 10
+uv run --locked catalog-auditor parse --run-id RUN_ID --data-dir workspace/data
+uv run --locked catalog-auditor report --audit-id AUDIT_ID --data-dir workspace/data --reports-dir workspace/reports
+```
+
+Sustituye `RUN_ID`, `PARSE_ID` y `AUDIT_ID` por los valores devueltos por los comandos anteriores. Los identificadores y rutas se validan; SQLite no puede escribirse fuera de la raíz de datos configurada.
+
+## Ejemplos de uso
+
+### Pipeline completo
+
+```sh
+# Adquisición (requiere red)
+uv run --locked catalog-auditor crawl
+
+# Copia RUN_ID de la salida anterior
+uv run --locked catalog-auditor parse --run-id RUN_ID
+
+# Copia PARSE_ID de la salida anterior
+uv run --locked catalog-auditor audit --parse-id PARSE_ID --sqlite
+
+# Copia AUDIT_ID de la salida anterior
+uv run --locked catalog-auditor report --audit-id AUDIT_ID
+```
+
+### Pipeline sintético sin red
 
 ```sh
 uv run --locked python scripts/offline_demo.py --data-dir data/demo --reports-dir reports/demo
 ```
 
-This command blocks socket connections and DNS in the process. It creates five **synthetic** HTML documents, runs two parsers with different name selectors against the same acquisition, runs two audits, exports accepted/rejected records, persists both audits to SQLite, checks repeat-import idempotence, and builds two reports. JSON output provides every generated ID and report path.
+La demostración protegida bloquea conexiones de sockets y DNS en el proceso, crea documentos HTML sintéticos, ejecuta parsing y auditorías con selectores distintos, exporta resultados, verifica una importación SQLite repetida y genera reportes. No rastrea Books to Scrape.
 
-The controlled fixture has one renamed title element. The first parser uses `.product_main h1`; the second uses `.product_main h1, .product_main h2.book-title`. The observed accepted counts were 2 and 3. Both runs retained their outputs, and all saved document hashes remained unchanged. These assertions concern the synthetic fixture, not the live source.
-
-For an unguarded invocation of the same synthetic pipeline:
+Para mostrar la ayuda de una etapa:
 
 ```sh
-uv run --locked catalog-auditor demo --data-dir data/demo --reports-dir reports/demo
+uv run --locked catalog-auditor crawl --help
+uv run --locked catalog-auditor parse --help
+uv run --locked catalog-auditor audit --help
 ```
 
-## Acquisition and recovery
+Los códigos de salida son `0` para una etapa completa, `1` para resultados parciales, adquisición limitada o fallos operativos, y `2` para argumentos, identificadores o rutas inválidos. Un crawl limitado devuelve `1` por diseño; inspecciona el JSON de salida y los metadatos para conocer el estado real.
 
-```sh
-uv run --locked catalog-auditor crawl --max-products 10
-uv run --locked catalog-auditor inspect --run-id RUN_ID
-uv run --locked catalog-auditor recover --run-id RUN_ID --max-products 10
+## Archivos generados
+
+Las carpetas `data/`, `reports/` y las bases SQLite locales están ignoradas por Git. Se generan al ejecutar el proyecto y no son necesarias para instalarlo desde una clonación limpia.
+
+```text
+data/
+├── runs/RUN_ID/       # HTML, manifiesto, diario, errores y metadatos de adquisición
+├── parses/PARSE_ID/   # raw.jsonl, errores y metadatos del parsing
+├── audits/AUDIT_ID/   # registros, aceptados/rechazados, issues, métricas y metadatos
+└── catalog.sqlite3    # opcional
+
+reports/AUDIT_ID/
+├── report.html
+├── report.es.html
+├── report.md
+├── report.es.md
+└── report.json        # recibo de generación y hashes
 ```
 
-Replace uppercase placeholders with IDs printed by commands. Each command prints a JSON result on stdout; diagnostics go to stderr. The homepage supplies category links; each category supplies product links and its own pagination. The global product listing is not also traversed. The product cap counts unique URLs **scheduled**, not successful downloads. Retries do not use new slots, and failures can leave fewer saved products than the cap. Requests already in flight may finish after the cap is reached.
+Los precios se conservan como cadenas decimales exactas en JSONL; SQLite almacena el precio normalizado en peniques. La exportación CSV neutraliza valores que podrían interpretarse como fórmulas.
 
-The crawler uses concurrency 2, one-second randomized delay, AutoThrottle, 30-second timeout, two retries, and robots compliance. It is restricted to Books to Scrape. This site's advertised count is not a download count. After verifying a limited run and the selectors against original HTML, a complete traversal is:
+## Estructura del proyecto
 
-```sh
-uv run --locked catalog-auditor crawl
+```text
+.
+├── .github/workflows/ci.yml    # matriz de CI para 3 sistemas y 3 versiones de Python
+├── docs/                       # arquitectura, contratos, reglas y verificación
+├── examples/                   # informe de muestra y evidencia de origen sintético
+├── scripts/                    # comprobación del lock y demo sin red
+├── src/catalog_auditor/        # CLI, adquisición, parsing, auditoría y reportes
+│   └── fixtures/               # HTML sintético para la demostración y pruebas
+├── tests/                      # pruebas unitarias e integración sin red
+├── pyproject.toml              # metadatos, dependencias y configuración de herramientas
+├── uv.lock                     # dependencias resueltas
+└── .gitignore                  # entornos, artefactos y salidas locales excluidos
 ```
 
-`inspect` detects pending URLs, malformed journal/manifest lines, missing or corrupt documents, and orphan documents. Recovery creates a fresh run with `parent_run_id`; it never edits the original. It follows known pending URLs, including links discovered but excluded by the original limit. It cannot infer undiscovered pages or claim whole-catalog coverage. A successful recovery remains `limited`.
+Módulos principales: `spider.py` adquiere páginas; `acquisition.py` persiste el estado y permite inspeccionarlo; `parser.py` extrae los campos del HTML guardado; `normalize.py` define normalización y reglas; `audit.py` produce clasificaciones y métricas; `database.py` importa a SQLite; `report.py` genera reportes; `cli.py` conecta las etapas.
 
-Saved files contain exactly `response.body` seen by the callback. Scrapy middleware may already have decoded HTTP compression: these are **not** wire-level HTTP captures. Failed HTTP requests are journaled; unsuccessful responses routed to errbacks do not produce product receipts.
+## Demostración
 
-## Parse, audit and deliver
+El repositorio incluye un [reporte HTML de muestra](examples/report-preview.html) y la [evidencia de su procedencia](examples/README.md). El ejemplo usa cuatro registros sintéticos escritos para la prueba; no es resultado de un crawl ni de ejecutar el parser sobre páginas del sitio.
 
-```sh
-uv run --locked catalog-auditor parse --run-id RUN_ID
-uv run --locked catalog-auditor audit --parse-id PARSE_ID --max-age-days 30 --sqlite
-uv run --locked catalog-auditor report --audit-id AUDIT_ID
-uv run --locked catalog-auditor persist --audit-id AUDIT_ID --sqlite catalog.sqlite3
-```
+La CI ejecuta las pruebas y la demostración completa en Ubuntu con Python 3.12. La matriz está configurada para Linux, Windows y macOS con Python 3.12, 3.13 y 3.14. Los resultados de verificación local documentados están en [docs/verification.md](docs/verification.md); esa documentación indica que la matriz remota requiere ejecutar GitHub Actions en un repositorio remoto.
 
-`--data-dir` and `--reports-dir` work before or after each subcommand. `--sqlite` is optional for `audit`; its default filename is `catalog.sqlite3` relative to the data root. Custom SQLite paths must remain within that root. `crawl --recover RUN_ID` is an alias for recovery. Run `COMMAND --help` for all flags.
+## Pruebas y calidad
 
-Parsing validates document paths, recorded size, URL hash and content hash, then reconstructs `HtmlResponse` using the final URL and recorded encoding. One raw record is emitted per processable product document. Missing business fields stay `null`; unusable documents go to a separate error stream. Extraction retains original text and `*_raw` fields. `--name-selector` supports a controlled selector revision without another crawl.
-
-Auditing streams raw input into a temporary local SQLite spool so representative selection does not require loading all products into memory. Records remain traceable to their physical JSONL line, parse, acquisition, manifest entry and HTML document. JSONL prices are exact decimal strings; SQLite stores integer pence. Accepted CSV uses empty cells for nulls and prefixes formula-like strings with an apostrophe. JSONL preserves those strings unchanged.
-
-SQLite is optional delivery storage with five tables: `acquisition_runs`, `documents`, `audit_runs`, `products`, and `issues`. Imports use foreign keys and a transaction. Product identity is `(audit_id, raw_line)`, so rejected products can have no UPC. Reimporting identical content is a no-op; reusing an audit ID for conflicting content fails.
-
-HTML reports are self-contained: CSS and SVG are inline, external resources are unnecessary, scraped text is escaped, and charts have equivalent tables. Regeneration reads saved audit results and never reruns rules. Only derived report files are atomically replaced.
-
-## Quality contract
-
-- Required: valid hexadecimal UPC of length 16, name, category, positive price, GBP currency, source URL, acquisition timestamp and traceability.
-- Optional: description, image, rating, availability, stock and reviews. Missing optional values do not reject a record. Invalid present values produce warnings and are excluded from affected indicators.
-- Availability/stock disagreement is a warning; both ambiguous values are excluded. Invalid timestamps and dates more than five minutes ahead are critical. Staleness is a warning only when `--max-age-days` is supplied.
-- Deduplicate valid UPCs within each source. Choose the fewest critical issues, then fewest warnings, then earliest physical raw line. Exclusive classification uses `duplicate > invalid > warning > valid`. All original issues remain, even for duplicates and invalid representatives.
-- Accepted means `valid` or `warning`. Commercial metrics use accepted records and eligible field values. Completeness measures field presence across **all** raw records. Empty denominators serialize as `null` and render as `N/A`.
-
-See [quality-rules.md](docs/quality-rules.md) for codes and [artifacts.md](docs/artifacts.md) for schemas and state handling.
-
-## Exit codes and incomplete results
-
-| Code | Meaning |
-| --- | --- |
-| 0 | Successful complete stage; expected business rejections are allowed |
-| 1 | Operational failure, limited acquisition, partial input/result, or inspection problems |
-| 2 | Invalid CLI arguments, IDs or configured paths |
-
-A successful limited crawl intentionally returns 1. Parsing a limited/interrupted/failed acquisition can produce useful results, but its outputs and subsequent audits remain `partial`. Zero product documents never establish an empty catalog. A stage interrupted before final metadata remains `running`; a caught failure becomes `failed`. Consult the metadata before consuming any files. If disk failure prevents even failure metadata from being written, a stage must not be treated as complete.
-
-## Tests and project layout
+Instala las dependencias de desarrollo con `uv sync --locked --dev` y ejecuta:
 
 ```sh
 uv run --locked ruff check .
@@ -104,17 +227,22 @@ uv run --locked ruff format --check .
 uv run --locked pytest
 ```
 
-The test fixture blocks sockets and DNS. Tests cover navigation, caps, byte preservation, crash recovery, integrity, encodings, selectors, normalization, dates, exact money, exclusive classification, duplicate representatives, empty sets, output failures, CSV escaping, HTML escaping, confinement, SQLite rollback/idempotence and the complete offline HTML flow. If Scrapy is absent, the two dependent modules explicitly skip; that is a partial test run, not full acceptance. CI explicitly imports Scrapy before testing.
+Las pruebas bloquean sockets y DNS. Cubren navegación, límites, integridad y recuperación, parsing de HTML y codificaciones, selectores, normalización, reglas de calidad, exportación, seguridad de HTML/CSV y persistencia SQLite.
 
-```text
-src/catalog_auditor/   acquisition, spider, parser, normalization, audit, delivery, CLI
-src/catalog_auditor/fixtures/  explicitly synthetic HTML
-tests/                offline unit and integration tests
-scripts/              lock bootstrap and guarded offline demo
-docs/                 architecture, artifact contract, rules and verification
-source_analysis.md    source evidence, selector assumptions and limitations
-data/                 generated immutable runs, parses, audits and optional SQLite
-reports/              replaceable derived report files grouped by audit ID
-```
+La CI definida en `.github/workflows/ci.yml` corre esos chequeos en nueve combinaciones de sistema operativo y Python. Ejecuta la demostración sintética una vez en Ubuntu/Python 3.12 y conserva resultados como artefactos.
 
-[Architecture and diagrams](docs/architecture.md) · [Source analysis](source_analysis.md) · [Verification and remaining blockers](docs/verification.md)
+## Contribuciones
+
+1. Crea una rama para el cambio.
+2. Mantén las pruebas sin acceso a la red; usa fixtures sintéticos para los casos nuevos.
+3. Ejecuta Ruff y pytest con los comandos de [Pruebas y calidad](#pruebas-y-calidad).
+4. Describe el comportamiento observado y cualquier cambio al contrato de artefactos o a las reglas.
+5. Abre un pull request con el propósito del cambio y los resultados de verificación.
+
+## Licencia
+
+El repositorio no contiene un archivo de licencia ni declara una licencia en `pyproject.toml`; por tanto, no se especifica una licencia aquí.
+
+## Autoría
+
+El repositorio no identifica autor o equipo desarrollador. El proyecto se presenta bajo el nombre **Scrapy Catalog Auditor**.

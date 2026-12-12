@@ -1,12 +1,13 @@
 import sqlite3
 from datetime import UTC, datetime
+from decimal import Decimal
 
 import pytest
 
 from catalog_auditor.audit import audit_parse
 from catalog_auditor.core import ArtifactError, iter_jsonl, read_json, stage_path, write_json
 from catalog_auditor.database import persist_audit
-from catalog_auditor.report import generate_report
+from catalog_auditor.report import book_prices, generate_report
 
 NOW = datetime(2026, 1, 2, tzinfo=UTC)
 
@@ -187,6 +188,53 @@ def test_report_escapes_and_regenerates_without_rules(make_parse, tmp_path, monk
     generate_report(data, reports, result["audit_id"])
     assert first == path.read_bytes()
     assert immutable == {p.name: p.read_bytes() for p in directory.iterdir()}
+
+
+def test_bilingual_report_book_prices_and_category_navigation(make_parse, tmp_path):
+    rows = [
+        {
+            "upc_raw": f"{number:016x}",
+            "name_raw": f"Book {number}",
+            "category_raw": f"Category {number:02}",
+            "price_raw": f"£{number}.00",
+            "price_excl_tax_raw": f"£{number}.00",
+        }
+        for number in range(1, 13)
+    ]
+    rows.append(
+        {
+            "upc_raw": f"{13:016x}",
+            "name_raw": "Second book in category 01",
+            "category_raw": "Category 01",
+            "price_raw": "£3.00",
+            "price_excl_tax_raw": "£3.00",
+        }
+    )
+    data, parsed = make_parse(rows)
+    result = audit(data, parsed)
+    category_prices, _ = book_prices(stage_path(data, "audits", result["audit_id"]))
+    assert category_prices[("Category 01", "GBP")] == {
+        "count": 2,
+        "sum": Decimal("4.00"),
+        "min": Decimal("1.00"),
+        "max": Decimal("3.00"),
+        "mean": Decimal("2.00"),
+    }
+    report = generate_report(data, tmp_path / "reports", result["audit_id"])
+    english = __import__("pathlib").Path(report["path"]).read_text()
+    spanish = __import__("pathlib").Path(report["path_es"]).read_text()
+    assert '<html lang="en">' in english
+    assert '<html lang="es">' in spanish
+    assert 'href="report.es.html"' in english
+    assert 'href="report.html"' in spanish
+    assert "Cheapest book" in english and "Most expensive book" in english
+    assert "Libro más barato" in spanish and "Libro más caro" in spanish
+    assert "Book 1" in spanish and "Book 12" in spanish
+    assert "12.00" in spanish and "1.00" in spanish
+    assert "Ver todas las categorías" in spanish
+    assert "Category 12" in spanish
+    assert "report.es.html" in report["outputs"]
+    assert "report.es.md" in report["outputs"]
 
 
 def test_csv_formula_values_are_neutralized(make_parse):

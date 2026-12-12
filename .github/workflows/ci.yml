@@ -1,0 +1,66 @@
+name: Offline catalog pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.7"
+          python-version: "3.12"
+      - name: Validate or bootstrap the dependency lock
+        run: python scripts/ensure_lock.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-uv-lock
+          path: uv.lock
+          if-no-files-found: error
+
+  test:
+    needs: dependencies
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: resolved-uv-lock
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.7"
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked --dev
+      - name: Require the full integration dependency
+        run: uv run --locked python -c "import scrapy; print(scrapy.__version__)"
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ruff format --check .
+      - name: Tests with socket access blocked by the test fixture
+        run: uv run --locked pytest --junitxml=test-results.xml
+      - name: Full offline HTML demonstration
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: uv run --locked python scripts/offline_demo.py --data-dir data/demo --reports-dir reports/demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.os }}-${{ matrix.python }}
+          path: test-results.xml
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        with:
+          name: synthetic-offline-demo
+          path: |
+            data/demo
+            reports/demo

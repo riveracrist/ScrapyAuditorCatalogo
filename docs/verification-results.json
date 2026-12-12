@@ -1,0 +1,56 @@
+{
+  "date_utc": "2026-12-12",
+  "tooling": {
+    "scrapy": "2.20.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.7"
+  },
+  "pytest": {
+    "linux_3.12.16": { "passed": 100, "failed": 0, "skipped": 0 },
+    "linux_3.13.18": { "passed": 100, "failed": 0, "skipped": 0 },
+    "linux_3.14.10": { "passed": 100, "failed": 0, "skipped": 0 }
+  },
+  "ruff_check": "passed",
+  "ruff_format": "passed",
+  "offline_demo": {
+    "status": "complete",
+    "accepted_before_selector_change": 2,
+    "accepted_after_selector_change": 3,
+    "document_hashes_unchanged": true
+  },
+  "scrapy_available": true,
+  "uv_lock_generated": true,
+  "limited_run": {
+    "run_id": "run_20261212T004224491390Z_b72d9a8511df",
+    "status": "limited",
+    "scheduled": 56,
+    "documents": 56,
+    "products_saved": 5,
+    "failures": 0,
+    "parse_errors": 0,
+    "audit_accepted": 5,
+    "audit_rejected": 0
+  },
+  "full_run": {
+    "run_id": "run_20261212T004413894145Z_0bce8d083f48",
+    "status": "complete",
+    "discovered": 1081,
+    "scheduled": 1081,
+    "completed": 1081,
+    "documents": 1081,
+    "categories_saved": 80,
+    "products_saved": 1000,
+    "failures": 0,
+    "pending_scheduled": 0,
+    "parse_id": "parse_20261212T010634900749Z_d4a6a040e953",
+    "parse_errors": 0,
+    "audit_id": "audit_20261212T010659808839Z_6959f8decb1b",
+    "audit_accepted": 1000,
+    "audit_rejected": 0,
+    "audit_issues": 0,
+    "descriptions_present": 998,
+    "report_status": "complete"
+  },
+  "ci_executed": false,
+  "commits_created": 1
+}

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scrapy-catalog-auditor"
+version = "0.1.0"
+description = "Immutable catalog acquisition, offline parsing, and reproducible quality audits"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["Scrapy>=2.13,<3"]
+
+[project.scripts]
+catalog-auditor = "catalog_auditor.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "ruff>=0.14,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+catalog_auditor = ["fixtures/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

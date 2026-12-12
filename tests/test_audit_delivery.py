@@ -181,7 +181,9 @@ def test_report_escapes_and_regenerates_without_rules(make_parse, tmp_path, monk
     generate_report(data, reports, result["audit_id"])
     path = reports / result["audit_id"] / "report.html"
     first = path.read_bytes()
-    assert b"<script>" not in first
+    assert b'<script>alert("x")</script>' not in first
+    assert b"script-src 'sha256-" in first
+    assert b"script-src 'unsafe-inline'" not in first
     assert b"&lt;script&gt;" in first
     assert b"<img src=x" not in first
     assert b'role="img"' in first

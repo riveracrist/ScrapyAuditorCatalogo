@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T20:48:56.510570Z",
+  "generated_at": "2026-12-12T21:38:54.393656Z",
   "audit_id": "audit_20261211T192715133457Z_bcbb99622f21",
   "parse_id": "parse_20261211T192714848516Z_7cd621183a98",
   "run_id": "run_20261211T192714820275Z_97f3a9268aa3",
@@ -22,11 +22,11 @@
   "reports": {
     "english": {
       "path": "examples/report-preview.html",
-      "sha256": "069224ec7b864f21de03079a5f877eb21a0166c3919847ca45705cc079098e5c"
+      "sha256": "60c08f695a7d02623c08402da76deb32914b0f3ec9a3d5816abab03be410e586"
     },
     "spanish": {
       "path": "examples/report-preview.es.html",
-      "sha256": "0a19763ec57080896a97abad0e559edcdcf26908f411d39fd338e7278e705e30"
+      "sha256": "6a420fb70323725e5b089105b5d6bd21745e20c54fa5893793de0c4981379843"
     }
   }
 }

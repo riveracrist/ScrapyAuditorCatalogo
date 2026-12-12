@@ -3,6 +3,8 @@
 # Embedded, self-contained HTML/CSS keeps the exported report portable.
 # ruff: noqa: E501
 
+import base64
+import hashlib
 import json
 from decimal import ROUND_HALF_UP, Decimal
 from html import escape
@@ -41,7 +43,7 @@ def table(caption, headers, rows, *, table_id=None, search_label="Filter table",
             f'<div class="table-controls"><label>{escape(search_label)}'
             f'<input type="search" data-search="{table_id}" placeholder="'
             f'{"Search…" if lang == "en" else "Buscar…"}"></label>'
-            f'<label>{"Rows per page" if lang == "en" else "Filas por página"}'
+            f"<label>{'Rows per page' if lang == 'en' else 'Filas por página'}"
             f'<select data-size="{table_id}"><option>10</option><option>25</option><option>50</option></select></label></div>'
         )
     return (
@@ -202,9 +204,18 @@ def render_html(audit, summary, samples, category_prices, extremes, *, lang="en"
         if category == name
     ]
     category_headers = tuple(map(tr, ("Category", "Count", "Currency", "Min", "Mean", "Max")))
+    top_category_rows = [row for row in category_rows if row[0] in category_names[:10]]
+    top_categories = table(tr("Top 10 categories"), category_headers, top_category_rows)
     categories = table(
-        tr("Prices by category"), category_headers, category_rows,
-        table_id="category-prices", search_label=tr("Search categories"), lang=lang,
+        tr("Prices by category"),
+        category_headers,
+        category_rows,
+        table_id="category-prices",
+        search_label=tr("Search categories"),
+        lang=lang,
+    )
+    all_categories = (
+        f"<details><summary>{escape(tr('Browse all categories'))}</summary>{categories}</details>"
     )
     book_rows = []
     for currency, (low, high) in sorted(extremes.items()):
@@ -263,10 +274,10 @@ def render_html(audit, summary, samples, category_prices, extremes, *, lang="en"
     )
     status = escape(tr(audit["status"]))
     scope = tr("Synthetic offline fixtures") if audit["synthetic"] else escape(tr(audit["scope"]))
-    return f"""<!doctype html>
+    html = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-CSP_HASH'">
 <title>{tr("Catalog quality, with evidence.")} · {escape(audit["audit_id"])}</title>
 <style>
 :root{{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#18313e;background:#f2f5f7}}
@@ -327,7 +338,7 @@ code{{overflow-wrap:anywhere}} footer{{color:#536975;font-size:.87rem;margin:25p
 <p class="note">{"Only accepted books with valid prices contribute. Currencies are kept separate." if lang == "en" else "Solo se incluyen libros aceptados con precios válidos. Las monedas se presentan por separado."}</p>
 {prices}{books}</section><section><h2>{tr("Prices by category")}</h2>
 <p class="note">{"The ten categories with the most accepted books appear first. Expand the full list to browse every category. Prices are calculated within each category and currency." if lang == "en" else "Primero aparecen las diez categorías con más libros aceptados. Despliega la lista completa para navegar por todas. Los precios se calculan dentro de cada categoría y moneda."}</p>
-{categories}</section><section><h2>{tr("Other indicators")}</h2>{indicators}</section>
+{top_categories}{all_categories}</section><section><h2>{tr("Other indicators")}</h2>{indicators}</section>
 <section><h2>{tr("Rejected records")}</h2>{examples}</section>
 <section><h2>{"Method and provenance" if lang == "en" else "Método y procedencia"}</h2>
 <p class="note">{"Generated from finalized, hash-verified audit files. Regeneration does not rerun quality rules. N/A means no eligible value is available." if lang == "en" else "Generado a partir de archivos de auditoría finalizados y verificados por hash. Regenerarlo no vuelve a ejecutar las reglas de calidad. N/A indica que no hay un valor válido disponible."}</p>
@@ -379,6 +390,9 @@ document.querySelectorAll('[data-search]').forEach(input => {{
 }});
 </script>
 </body></html>"""
+    script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+    script_hash = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
+    return html.replace("CSP_HASH", script_hash)
 
 
 def generate_report(data_dir, reports_dir, audit_id):

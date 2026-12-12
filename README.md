@@ -19,8 +19,7 @@ Herramienta de línea de comandos para adquirir el catálogo de demostración de
 - [Demostración](#demostración)
 - [Pruebas y calidad](#pruebas-y-calidad)
 - [Contribuciones](#contribuciones)
-- [Licencia](#licencia)
-- [Autoría](#autoría)
+- [Contexto académico](#contexto-académico)
 
 ## Características
 
@@ -239,10 +238,6 @@ La CI definida en `.github/workflows/ci.yml` corre esos chequeos en nueve combin
 4. Describe el comportamiento observado y cualquier cambio al contrato de artefactos o a las reglas.
 5. Abre un pull request con el propósito del cambio y los resultados de verificación.
 
-## Licencia
+## Contexto académico
 
-El repositorio no contiene un archivo de licencia ni declara una licencia en `pyproject.toml`; por tanto, no se especifica una licencia aquí.
-
-## Autoría
-
-El repositorio no identifica autor o equipo desarrollador. El proyecto se presenta bajo el nombre **Scrapy Catalog Auditor**.
+Este proyecto es un ejercicio académico.

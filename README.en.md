@@ -19,8 +19,7 @@ A command-line tool for acquiring the [Books to Scrape](https://books.toscrape.c
 - [Demo](#demo)
 - [Testing and Quality](#testing-and-quality)
 - [Contributing](#contributing)
-- [License](#license)
-- [Authorship](#authorship)
+- [Academic Context](#academic-context)
 
 ## Features
 
@@ -239,10 +238,6 @@ The CI defined in `.github/workflows/ci.yml` runs these checks across nine opera
 4. Describe the observed behavior and any changes to the artifact contract or rules.
 5. Open a pull request with the purpose of the change and verification results.
 
-## License
+## Academic Context
 
-The repository contains no license file and declares no license in `pyproject.toml`; therefore, no license is specified here.
-
-## Authorship
-
-The repository does not identify an author or development team. The project is presented under the name **Scrapy Catalog Auditor**.
+This project is an academic exercise.

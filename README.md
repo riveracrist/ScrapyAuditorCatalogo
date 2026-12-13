@@ -8,6 +8,23 @@
 
 Herramienta de línea de comandos para adquirir el catálogo de demostración de [Books to Scrape](https://books.toscrape.com/), guardar sus páginas y analizarlas de forma reproducible. El proyecto separa la navegación web, la extracción sin conexión y la auditoría de calidad para que los datos y cada decisión puedan rastrearse hasta el documento HTML de origen.
 
+## Tabla de contenido
+
+- [Web scraping y arquitectura](#web-scraping-y-arquitectura)
+- [Inicio rápido](#inicio-rápido)
+- [Características](#características)
+- [Tecnologías](#tecnologías)
+- [Requisitos previos](#requisitos-previos)
+- [Instalación y configuración](#instalación-y-configuración)
+- [Ejecución](#ejecución)
+- [Ejemplos de uso](#ejemplos-de-uso)
+- [Archivos generados](#archivos-generados)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Demostración](#demostración)
+- [Pruebas y calidad](#pruebas-y-calidad)
+- [Contribuciones](#contribuciones)
+- [Contexto académico](#contexto-académico)
+
 ## Web scraping y arquitectura
 
 El web scraping automatiza la recopilación de información disponible en sitios web. En el ámbito empresarial puede apoyar estudios de mercado, el seguimiento de precios y disponibilidad, la consolidación de catálogos y el análisis de tendencias. Automatizar la captura reduce trabajo manual y permite disponer de datos más frecuentes para los procesos de análisis y toma de decisiones.
@@ -27,23 +44,6 @@ flowchart LR
 ```
 
 > Books to Scrape es un sitio de práctica. Sus precios y valoraciones son datos de demostración, no información comercial real.
-
-## Tabla de contenido
-
-- [Web scraping y arquitectura](#web-scraping-y-arquitectura)
-- [Inicio rápido](#inicio-rápido)
-- [Características](#características)
-- [Tecnologías](#tecnologías)
-- [Requisitos previos](#requisitos-previos)
-- [Instalación y configuración](#instalación-y-configuración)
-- [Ejecución](#ejecución)
-- [Ejemplos de uso](#ejemplos-de-uso)
-- [Archivos generados](#archivos-generados)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Demostración](#demostración)
-- [Pruebas y calidad](#pruebas-y-calidad)
-- [Contribuciones](#contribuciones)
-- [Contexto académico](#contexto-académico)
 
 ## Inicio rápido
 

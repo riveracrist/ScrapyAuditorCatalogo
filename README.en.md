@@ -8,6 +8,23 @@
 
 A command-line tool for acquiring the [Books to Scrape](https://books.toscrape.com/) demo catalog, saving its pages, and analyzing them reproducibly. The project separates web navigation, offline extraction, and quality auditing so that the data and every decision can be traced back to the source HTML document.
 
+## Table of Contents
+
+- [Web Scraping and Architecture](#web-scraping-and-architecture)
+- [Quick Start](#quick-start)
+- [Features](#features)
+- [Technologies](#technologies)
+- [Prerequisites](#prerequisites)
+- [Installation and Configuration](#installation-and-configuration)
+- [Running](#running)
+- [Usage Examples](#usage-examples)
+- [Generated Files](#generated-files)
+- [Project Structure](#project-structure)
+- [Demo](#demo)
+- [Testing and Quality](#testing-and-quality)
+- [Contributing](#contributing)
+- [Academic Context](#academic-context)
+
 ## Web Scraping and Architecture
 
 Web scraping automates the collection of information available on websites. In business, it can support market research, price and availability monitoring, catalog aggregation, and trend analysis. Automating collection reduces manual work and can provide more frequent data for analysis and decision-making.
@@ -27,23 +44,6 @@ flowchart LR
 ```
 
 > Books to Scrape is a practice site. Its prices and ratings are demo data, not real commercial information.
-
-## Table of Contents
-
-- [Web Scraping and Architecture](#web-scraping-and-architecture)
-- [Quick Start](#quick-start)
-- [Features](#features)
-- [Technologies](#technologies)
-- [Prerequisites](#prerequisites)
-- [Installation and Configuration](#installation-and-configuration)
-- [Running](#running)
-- [Usage Examples](#usage-examples)
-- [Generated Files](#generated-files)
-- [Project Structure](#project-structure)
-- [Demo](#demo)
-- [Testing and Quality](#testing-and-quality)
-- [Contributing](#contributing)
-- [Academic Context](#academic-context)
 
 ## Quick Start
 
